@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Sous le Baobab</title>
+<meta name="description" content="Statuts, citations et proverbes de courtoisie, paix et motivation à partager chaque jour." />
+<meta name="theme-color" content="#3D5A40" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Baobab" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg1: #F2E9D8;
+    --bg2: #EDE1CB;
+    --ink: #2A2118;
+    --muted: #6B5B45;
+    --line: rgba(91,70,54,0.15);
+    --navy: #1F3A4D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+    font-family: 'Work Sans', ui-sans-serif, system-ui;
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .display { font-family: 'Fraunces', serif; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 24px 22px 40px; }
+  .header { display:flex; align-items:center; justify-content:space-between; margin-bottom: 6px; }
+  .brand { display:flex; align-items:center; gap:8px; }
+  .brand span { font-size: 1.25rem; font-weight:600; color: var(--navy); }
+  .tagline { color: var(--muted); font-size: 0.9rem; margin: 6px 0 18px; }
+  .tabs { display:flex; gap:8px; overflow-x:auto; padding-bottom:10px; -ms-overflow-style:none; scrollbar-width:none; }
+  .tabs::-webkit-scrollbar { display:none; }
+  .tab {
+    white-space:nowrap; padding:7px 14px; border-radius:999px; font-size:0.9rem; font-weight:500;
+    background: rgba(255,255,255,0.6); color:#5B4636; border:1px solid var(--line); cursor:pointer; flex-shrink:0;
+  }
+  .tab.active { color:#FFF9F0; }
+  .card {
+    position:relative; border-radius:18px; padding:24px; margin-top: 8px;
+    background:#FFFBF3; border:1px solid var(--line); box-shadow: 0 8px 24px rgba(91,70,54,0.08);
+    min-height: 170px;
+  }
+  .card-bar { position:absolute; top:0; left:24px; right:24px; height:4px; border-radius:0 0 8px 8px; }
+  .quote { font-size:1.15rem; line-height:1.6; margin-top:10px; }
+  .sig { margin-top:14px; font-weight:600; font-size:0.95rem; }
+  input[type=text] {
+    width:100%; margin-top:12px; padding:11px 14px; border-radius:12px; font-size:0.9rem;
+    border:1px solid var(--line); background:rgba(255,255,255,0.7); color:var(--ink); outline:none;
+  }
+  .actions { display:flex; gap:8px; margin-top:14px; }
+  button.primary {
+    flex:1; display:flex; align-items:center; justify-content:center; gap:8px;
+    padding:13px; border-radius:12px; border:none; font-weight:600; font-size:0.92rem; color:#FFF9F0; cursor:pointer;
+  }
+  button.secondary {
+    padding:13px 18px; border-radius:12px; font-weight:600; font-size:0.92rem; cursor:pointer;
+    background: rgba(31,58,77,0.08); color: var(--navy); border:1px solid rgba(31,58,77,0.15);
+  }
+  button.fav {
+    width:100%; margin-top:8px; padding:10px; border-radius:12px; background:transparent; border:none;
+    color:#8B6F1F; font-weight:600; font-size:0.9rem; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;
+  }
+  .fav-list { margin-top:18px; }
+  .fav-list h3 { font-size:0.75rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin-bottom:8px; }
+  .fav-item { font-size:0.9rem; padding:12px; border-radius:10px; background:rgba(255,255,255,0.6); border:1px solid rgba(91,70,54,0.1); margin-bottom:8px; white-space:pre-wrap; }
+  .install-banner {
+    display:none; position:fixed; left:16px; right:16px; bottom:16px; max-width:448px; margin:0 auto;
+    background: var(--navy); color:#FFF9F0; padding:14px 16px; border-radius:14px; align-items:center; gap:12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25); z-index:50;
+  }
+  .install-banner button { background:#D4A017; color:#2A2118; border:none; padding:9px 14px; border-radius:10px; font-weight:600; cursor:pointer; white-space:nowrap; }
+  .install-banner p { margin:0; font-size:0.85rem; flex:1; }
+  svg.icon { display:block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="brand">
+      <svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2C10 2 9 4 9 6c0 1.5 1 2.5 1 2.5S6 9 5 12c-.8 2.4 0 4 1 4.5-1 .5-2 2-1.5 3.5.4 1.3 2 2 3.5 1.5-.3 1 .3 2 1.5 2 1 0 1.5-.7 1.5-.7s.5.7 1.5.7c1.2 0 1.8-1 1.5-2 1.5.5 3.1-.2 3.5-1.5.5-1.5-.5-3-1.5-3.5 1-.5 1.8-2.1 1-4.5-1-3-4-3.5-4-3.5S15 7.5 15 6c0-2-1-4-3-4z" fill="#3D5A40"/>
+        <rect x="11" y="13" width="2" height="9" rx="1" fill="#5B4636"/>
+      </svg>
+      <span class="display">Sous le Baobab</span>
+    </div>
+    <span id="daytime-icon"></span>
+  </div>
+  <p class="tagline">Des mots de courtoisie, de paix et de sagesse à partager chaque jour.</p>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="card">
+    <div class="card-bar" id="card-bar"></div>
+    <p class="quote display" id="quote-text"></p>
+    <p class="sig" id="sig-display" style="display:none;"></p>
+  </div>
+
+  <input type="text" id="signature" placeholder="Ajouter une signature (optionnel) — ex: Belle journée 🙏" />
+
+  <div class="actions">
+    <button class="primary" id="generate-btn">✨ Générer un autre</button>
+    <button class="secondary" id="copy-btn">Copier</button>
+  </div>
+  <button class="fav" id="fav-btn">♥ Garder dans mes favoris</button>
+
+  <div class="fav-list" id="fav-list" style="display:none;">
+    <h3 id="fav-count"></h3>
+    <div id="fav-items"></div>
+  </div>
+</div>
+
+<div class="install-banner" id="install-banner">
+  <p>Installe Sous le Baobab sur ton écran d'accueil pour l'ouvrir comme une vraie appli.</p>
+  <button id="install-btn">Installer</button>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
